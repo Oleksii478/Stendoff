@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standoff 2 — доступні турніри</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Standoff 2 Cup</a>
+      <ul class="menu">
+        <li><a href="index.html">Головна</a></li>
+        <li><a class="active" href="tournaments.html">Турніри</a></li>
+        <li><a href="support.html">Техпідтримка</a></li>
+        <li><a class="btn-link" href="register.html">Реєстрація</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="tournaments.html" class="back-link">← До списку ігор</a>
+    <h1>Standoff 2 — доступні турніри</h1>
+
+    <section class="t-card">
+      <div class="t-head">
+        <h2>Щонедільний турнір</h2>
+        <span class="badge live">Відкрито реєстрацію</span>
+      </div>
+
+      <ul class="t-meta">
+        <li><strong>Формат:</strong> 5×5, BO1 (фінал — BO3)</li>
+        <li><strong>Часовий пояс:</strong> Europe/Kyiv</li>
+        <li><strong>Check-in:</strong> за 15 хв до старту (капітан пише «Готові»)</li>
+        <li><strong>Правила:</strong> без читів/макросів/токсичної поведінки</li>
+      </ul>
+
+      <div class="t-actions">
+        <a class="btn" href="register.html">Зареєструватися</a>
+        <a class="link" href="privacy.html" target="_blank">Умови обробки даних</a>
+      </div>
+    </section>
+  </main>
+<!-- Турнірна сітка -->
+<section class="bracket container" style="margin: 60px auto; text-align: center;">
+  <h2 class="bracket-title">Турнірна сітка</h2>
+
+  <div class="tournament">
+    <!-- Півфінали -->
+    <div class="round semifinals">
+      <div class="match">
+        <div class="team">Команда 1</div>
+        <div class="team">Команда 2</div>
+      </div>
+      <div class="match">
+        <div class="team">Команда 3</div>
+        <div class="team">Команда 4</div>
+      </div>
+    </div>
+
+    <!-- Фінал -->
+    <div class="round final">
+      <div class="match">
+        <div class="team">Переможець 1</div>
+        <div class="team">Переможець 2</div>
+      </div>
+    </div>
+
+    <!-- Кубок -->
+    <div class="trophy">
+      🏆
+    </div>
+  </div>
+</section>
+
+<style>
+.tournament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.round {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  margin: 0 40px;
+}
+
+.match {
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  margin: 20px 0;
+  padding: 10px 20px;
+  width: 160px;
+  background-color: #f9f9f9;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  color: #000; /* чорний текст */
+}
+
+.team {
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.team:last-child {
+  border-bottom: none;
+}
+
+.trophy {
+  font-size: 60px;
+  margin: 0 30px;
+}
+
+.bracket-title {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: #fff; /* білий заголовок */
+  text-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+</style>
+
+  <footer class="container footer">
+    <small>© 2025 Standoff 2 Cup. Неофіційний фан-турнір.</small>
+  </footer>
+</body>
+</html>

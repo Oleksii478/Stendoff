@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Техпідтримка — Standoff 2 Cup</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="app.js"></script>
+  <style>
+    .container{max-width:780px;margin:24px auto;padding:16px}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <h1>Техпідтримка</h1>
+    <p>Опишіть проблему — ми відповімо на вказаний контакт.</p>
+  </header>
+
+  <main class="container">
+    <form id="supportForm" action="https://formspree.io/f/mvgbjqyy" method="POST" novalidate>
+      <label for="supName">Ваше ім’я</label>
+      <input id="supName" name="name" type="text" placeholder="Ім’я" required/>
+
+      <label for="supContact">Контакт</label>
+      <input id="supContact" name="contact" type="text" placeholder="Телеграм / телефон / email" required/>
+
+      <label for="supMsg">Повідомлення</label>
+      <textarea id="supMsg" name="message" rows="6" placeholder="Опишіть проблему..." required></textarea>
+
+      <input type="hidden" name="_subject" value="Запит у підтримку"/>
+      <input type="hidden" name="_replyto" value="fogus1825@gmail.com"/>
+
+      <button id="supportSendBtn" class="btn" type="submit">Надіслати</button>
+    </form>
+  </main>
+</body>
+</html>

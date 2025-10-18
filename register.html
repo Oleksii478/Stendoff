@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Реєстрація — Standoff 2 Cup</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="app.js"></script>
+  <style>
+    .container{max-width:900px;margin:24px auto;padding:16px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .row > *{min-width:0}
+    .help{font-size:12px;opacity:.8;margin-top:6px}
+    textarea{min-height:130px}
+    .inline-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .status{font-size:13px;margin-left:auto}
+    .status.ok{color:#176b36}
+    .status.bad{color:#a61b1b}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <h1>Заявка на участь</h1>
+    <p>Заповніть форму. Надсилання заявки стане доступним після переходу на сторінку оплати та підтвердження «Я оплатив(ла)».</p>
+  </header>
+
+  <main class="container">
+    <form id="registerForm" action="https://formspree.io/f/mvgbjqyy" method="POST" novalidate>
+      <div class="row">
+        <div>
+          <label for="teamName">Назва команди</label>
+          <input id="teamName" name="team" type="text" placeholder="Напр.: Wolves" required/>
+        </div>
+        <div>
+          <label for="captain">Капітан</label>
+          <input id="captain" name="captain" type="text" placeholder="Ім'я та нік" required/>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="telegram">Telegram нік</label>
+          <input id="telegram" name="telegram" type="text" placeholder="@your_nick" required/>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required/>
+        </div>
+      </div>
+
+      <div>
+        <label for="players">Склад (до 5 гравців)</label>
+        <textarea id="players" name="players" placeholder="1) ..." required></textarea>
+        <div class="help">Нумерація додається автоматично при Enter (макс. 5 гравців).</div>
+      </div>
+
+      <!-- Службові -->
+      <input type="hidden" name="_subject" value="Заявка на турнір"/>
+      <input type="hidden" name="_replyto" value="fogus1825@gmail.com"/>
+
+      <div class="inline-actions" style="margin-top:12px">
+        <button id="goPayBtn" class="btn" type="button">Перейти до оплати</button>
+        <button id="submitBtn" class="btn ghost" type="submit" disabled>Надіслати заявку</button>
+        <span id="payState" class="status bad">Оплата ще не підтверджена</span>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

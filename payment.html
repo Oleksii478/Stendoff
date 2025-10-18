@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Оплата — Standoff 2 Cup</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="app.js"></script>
+  <style>
+    .pay-wrap{max-width:780px;margin:32px auto;padding:16px}
+    .qr{display:block;margin:16px auto;max-width:280px;width:100%;height:auto;border-radius:12px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .note{font-size:14px;opacity:.9;margin-top:8px;text-align:center}
+    .warn{font-size:14px;margin:8px auto 0;max-width:640px;line-height:1.45;text-align:center}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <h1>Оплата участі</h1>
+    <p>Оплата здійснюється через банку Monobank.</p>
+    <h1><p>Внесок за всю команду - 250 грн (50 грн з кожного учасника)</p></h1>
+  </header>
+
+  <main class="pay-wrap">
+    <section aria-labelledby="pay-title">
+      <h2 id="pay-title" class="visually-hidden">QR для оплати</h2>
+
+      <!-- Пряме посилання на банку -->
+      <p class="note">
+        Посилання на банку:
+        <a id="openMono" href="https://send.monobank.ua/jar/9it8qfz5vp" target="_blank" rel="noopener">
+          https://send.monobank.ua/jar/9it8qfz5vp
+        </a>
+      </p>
+
+      <!-- QR-код -->
+      <img id="qr"
+           class="qr"
+           alt="QR для оплати Monobank"
+           src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Fsend.monobank.ua%2Fjar%2F9it8qfz5vp"/>
+
+      <div class="btns" style="margin-top:8px">
+        <a class="btn" id="openMonoBtn" href="https://send.monobank.ua/jar/9it8qfz5vp" target="_blank" rel="noopener">Відкрити банку</a>
+        <a class="btn ghost" href="register.html" id="backToForm">← Повернутися до оформлення</a>
+      </div>
+
+     <p class="warn highlight">
+  ⚠️ <strong>У призначенні платежу обов’язково вкажіть:</strong><br>
+  — <b>нік капітана команди</b>;<br>
+  — <b>назву команди</b>.
+</p>
+
+<p class="warn">
+  Якщо на ПК посилання може не завантажуватися — відкрийте його в
+  <strong>мобільному застосунку Monobank</strong> або перейдіть по <strong>QR-коду</strong> вище.
+</p>
+
+    </section>
+  </main>
+</body>
+</html>
